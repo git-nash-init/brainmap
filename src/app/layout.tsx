@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Syne } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
+import { TimeMachineScroll } from "../components/TimeMachineScroll";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -30,7 +31,10 @@ export const viewport: Viewport = { themeColor: "#121212" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${syne.variable}`}>
-      <body className="min-h-dvh flex flex-col">{children}</body>
+      <body className="min-h-dvh flex flex-col">
+        <TimeMachineScroll />
+        {children}
+      </body>
     </html>
   );
 }
